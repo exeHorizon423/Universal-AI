@@ -36,7 +36,7 @@ class ApiTest {
               {"name":"models/text-embedding-004","displayName":"Emb","supportedGenerationMethods":["embedContent"]}]}""")
             path.endsWith(":streamGenerateContent") -> ok(
                 "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"Hel\"}]}}]}\n\ndata: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"lo\"},{\"text\":\"hidden\",\"thought\":true}]}}]}\n\n")
-            path == "/v1/models" && seen["auth"].isNotEmpty() -> ok("""{"data":[{"id":"gpt-4o","created":200},{"id":"text-embedding-3-small","created":300},{"id":"o3","created":100},{"id":"gpt-4o-audio-preview","created":50},{"id":"whisper-1","created":1}]}""")
+            path == "/v1/models" && !seen["auth"].isNullOrEmpty() -> ok("""{"data":[{"id":"gpt-4o","created":200},{"id":"text-embedding-3-small","created":300},{"id":"o3","created":100},{"id":"gpt-4o-audio-preview","created":50},{"id":"whisper-1","created":1}]}""")
             path == "/v1/chat/completions" -> ok(
                 "data: {\"choices\":[{\"delta\":{\"role\":\"assistant\",\"content\":\"Hi\"}}]}\n\ndata: {\"choices\":[{\"delta\":{\"content\":\" there\"}}]}\n\ndata: {\"choices\":[{\"delta\":{}}]}\n\ndata: [DONE]\n\n")
             path == "/v1/models" -> ok("""{"data":[{"id":"claude-opus-x","display_name":"Claude Opus X","created_at":"2025-05-22T00:00:00Z"}]}""")
