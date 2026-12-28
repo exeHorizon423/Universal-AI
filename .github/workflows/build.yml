@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
 jobs:
   build:
     runs-on: ubuntu-latest
