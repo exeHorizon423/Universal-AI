@@ -1,7 +1,7 @@
 name: Build universal APK
 on:
   push:
-    branches: [claude/universal-ai-api]
+    branches: [main, claude/universal-ai-api]
     paths-ignore: ['**.md']
   workflow_dispatch:
 permissions:
